@@ -1,6 +1,8 @@
 # Exiled from Hell : pages publiques
 
-Politique de confidentialité du jeu, servie par GitHub Pages :
-https://dylan-cecius.github.io/exiled-from-hell-legal/confidentialite.html
+Servies par GitHub Pages :
 
-La source est `public/confidentialite.html` dans le dépôt du jeu ; garder les deux identiques.
+- Politique de confidentialité : https://dylan-cecius.github.io/exiled-from-hell-legal/confidentialite.html
+- Assistance : https://dylan-cecius.github.io/exiled-from-hell-legal/support.html
+
+La source de la politique est `public/confidentialite.html` dans le dépôt du jeu ; garder les deux identiques.
