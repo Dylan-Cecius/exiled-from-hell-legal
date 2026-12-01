@@ -2,215 +2,1482 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Exiled from Hell : politique de confidentialité</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Exiled from Hell : survival roguelite dark fantasy</title>
+    <meta
+      name="description"
+      content="Dix vagues, un portail entre chacune, puis le boss. Quatre héros, douze lieux maudits, des sorts qui évoluent. Sur Windows, bientôt sur iPhone."
+    />
+    <meta name="theme-color" content="#07060a" />
+    <meta property="og:title" content="Exiled from Hell" />
+    <meta property="og:description" content="Survival roguelite dark fantasy. Survis aux hordes, franchis le portail, abats le boss." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/logo.webp" />
+    <link rel="icon" type="image/png" href="assets/icon-192.png" />
+    <link rel="preload" href="assets/fonts/cinzel-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
     <style>
+      @font-face {
+        font-family: Cinzel;
+        font-weight: 400;
+        font-display: swap;
+        src: url(assets/fonts/cinzel-latin-400-normal.woff2) format('woff2');
+      }
+      @font-face {
+        font-family: Cinzel;
+        font-weight: 700;
+        font-display: swap;
+        src: url(assets/fonts/cinzel-latin-700-normal.woff2) format('woff2');
+      }
+      @font-face {
+        font-family: Cinzel;
+        font-weight: 900;
+        font-display: swap;
+        src: url(assets/fonts/cinzel-latin-900-normal.woff2) format('woff2');
+      }
+
+      /* Couleurs et polices reprises du jeu (src/ui/style.css). */
       :root {
         color-scheme: dark;
-        --bg: #0b0709;
-        --card: #170d12;
-        --text: #e8e2d4;
-        --muted: #b3ab9a;
-        --gold: #f3d58a;
-        --red: #f0445a;
+        --ink: #07060a;
+        --ink-2: #0f0d11;
+        --ink-3: #161316;
+        --blood: #c2152a;
+        --blood-hi: #ea2e46;
+        --blood-deep: #5e0a14;
+        --gold: #c99b3f;
+        --gold-hi: #f3d58a;
+        --bronze: #8a703e;
+        --bronze-hi: #c9a85c;
+        --cream: #ece2c8;
+        --bone: #d8cfb6;
+        --ash: #a39c90;
+        --title: Cinzel, 'Trajan Pro', Georgia, 'Times New Roman', serif;
+        --body: Georgia, 'Times New Roman', serif;
+        --frame: inset 0 0 0 1px var(--bronze), inset 0 0 0 3px #0b090c, inset 0 0 0 4px rgba(138, 112, 62, 0.4),
+          0 3px 0 rgba(0, 0, 0, 0.6);
+        --aura: 255, 45, 72;
       }
       * {
         box-sizing: border-box;
       }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 76px;
+      }
       body {
         margin: 0;
-        padding: 20px 16px 60px;
-        font: 16px/1.6 Georgia, 'Times New Roman', serif;
-        color: var(--text);
-        background: var(--bg);
+        font: 17px/1.6 var(--body);
+        color: var(--bone);
+        background: var(--ink);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
       }
-      main {
-        max-width: 720px;
-        margin: 0 auto;
-      }
-      h1 {
-        margin: 0 0 4px;
-        font-size: 1.7rem;
-        line-height: 1.2;
-        letter-spacing: 0.04em;
-        color: var(--gold);
-      }
-      h1 b {
-        color: var(--red);
-      }
-      h2 {
-        margin: 2em 0 0.4em;
-        font-size: 1.15rem;
-        color: var(--gold);
-        border-bottom: 1px solid rgba(201, 155, 63, 0.35);
-        padding-bottom: 4px;
-      }
-      p,
-      li {
-        margin: 0.5em 0;
-      }
-      ul {
-        padding-left: 1.2em;
-      }
-      .meta {
-        color: var(--muted);
-        font-size: 0.92rem;
-      }
-      .todo {
-        padding: 12px 14px;
-        border-radius: 8px;
-        background: #3a1a12;
-        border: 1px solid #c0562c;
-        color: #ffd9c4;
-      }
-      .box {
-        padding: 12px 14px;
-        border-radius: 8px;
-        background: var(--card);
-        border: 1px solid rgba(201, 155, 63, 0.3);
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 0.95rem;
-      }
-      th,
-      td {
-        padding: 6px 8px;
-        text-align: left;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        vertical-align: top;
-      }
-      th {
-        color: var(--gold);
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
       }
       a {
+        color: var(--gold-hi);
+      }
+      :focus-visible {
+        outline: 2px solid var(--gold-hi);
+        outline-offset: 3px;
+      }
+      .wrap {
+        width: min(1120px, 100% - 40px);
+        margin-inline: auto;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--title);
+        color: var(--cream);
+        margin: 0;
+        line-height: 1.1;
+        text-wrap: balance;
+      }
+      p {
+        margin: 0;
+        text-wrap: pretty;
+      }
+
+      /* ───────── Barre du haut ───────── */
+      .top {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 50;
+        background: rgba(7, 6, 10, 0.86);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(138, 112, 62, 0.45);
+      }
+      .top .wrap {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        height: 60px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--title);
+        font-weight: 700;
+        font-size: 15px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--cream);
+        white-space: nowrap;
+      }
+      .brand b {
+        color: var(--blood-hi);
+      }
+      .brand img {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        box-shadow: 0 0 0 1px var(--bronze);
+      }
+      .top nav {
+        display: flex;
+        gap: 22px;
+        margin-left: auto;
+      }
+      .top nav a {
+        font-family: var(--title);
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--ash);
+      }
+      .top nav a:hover {
+        color: var(--gold-hi);
+      }
+      @media (max-width: 860px) {
+        .top nav {
+          display: none;
+        }
+        .top .btn {
+          margin-left: auto;
+        }
+      }
+
+      /* ───────── Boutons : face bombée, liseré, tranche sombre (comme « Entrer ») ───────── */
+      .btn {
+        --face1: #34222a;
+        --face2: #170d12;
+        --edge: #050305;
+        --rim: rgba(201, 155, 63, 0.6);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 54px;
+        padding: 10px 24px;
+        font-family: var(--title);
+        font-weight: 700;
+        font-size: 15px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--cream);
+        background: linear-gradient(180deg, var(--face1), var(--face2));
+        border: 0;
+        border-radius: 12px;
+        box-shadow: inset 0 0 0 1.5px var(--rim), inset 0 2px 0 rgba(255, 255, 255, 0.14), 0 4px 0 var(--edge),
+          0 10px 22px rgba(0, 0, 0, 0.55);
+        cursor: pointer;
+        transition: transform 0.12s, filter 0.12s;
+      }
+      .btn:hover {
+        filter: brightness(1.14);
+      }
+      .btn:active {
+        transform: translateY(3px);
+      }
+      .btn.primary {
+        --face1: #ea2e46;
+        --face2: #8c0e1e;
+        --edge: #46060e;
+        --rim: #f3d58a;
+        color: #fff;
+        text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+      }
+      .btn.small {
+        min-height: 40px;
+        padding: 6px 16px;
+        font-size: 12px;
+      }
+      .btn small {
+        display: block;
+        font-family: var(--body);
+        font-weight: 400;
+        font-size: 12.5px;
+        letter-spacing: 0.02em;
+        text-transform: none;
+        opacity: 0.85;
+        text-shadow: none;
+      }
+      .btn .lbl {
+        text-align: left;
+        line-height: 1.25;
+      }
+      .btn svg {
+        flex: none;
+      }
+      .btn[aria-disabled='true'] {
+        --rim: rgba(163, 156, 144, 0.3);
+        color: var(--ash);
+        cursor: default;
+        filter: none;
+      }
+      .btn[aria-disabled='true']:active {
+        transform: none;
+      }
+
+      /* ───────── Accueil : la nef de l'écran de chargement ───────── */
+      .hero {
+        position: relative;
+        padding: 120px 0 80px;
+        overflow: hidden;
+        background: radial-gradient(ellipse 60% 42% at 30% 26%, rgba(150, 18, 34, 0.55), transparent 70%),
+          radial-gradient(ellipse 50% 26% at 60% 82%, rgba(190, 30, 40, 0.28), transparent 70%),
+          linear-gradient(180deg, #0c0609 0%, #1a0810 40%, #0b0508 76%, var(--ink) 100%);
+      }
+      .hero::before,
+      .hero::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: min(9vw, 120px);
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0.9), rgba(52, 42, 44, 0.55) 60%, rgba(0, 0, 0, 0.9)),
+          repeating-linear-gradient(180deg, transparent 0 64px, rgba(0, 0, 0, 0.5) 64px 66px);
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+        mask-image: linear-gradient(180deg, #000 70%, transparent);
+      }
+      .hero::before {
+        left: 0;
+      }
+      .hero::after {
+        right: 0;
+      }
+      .hero .wrap {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .medal {
+        width: 104px;
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px #7b6538, 0 0 50px rgba(220, 40, 58, 0.55), 0 14px 30px rgba(0, 0, 0, 0.7);
+      }
+      .hero h1 {
+        margin-top: 22px;
+        font-weight: 900;
+        font-size: clamp(52px, 9.4vw, 112px);
+        line-height: 0.95;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        background: linear-gradient(180deg, #f7e6b4 6%, #d9b86a 46%, #8f6a2a 62%, #e6c987 96%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 3px 0 #000) drop-shadow(0 0 14px rgba(120, 20, 24, 0.6));
+      }
+      .hero h1 b {
+        display: block;
+        margin-top: 12px;
+        font-size: 0.4em;
+        letter-spacing: 0.42em;
+        -webkit-text-fill-color: #e02434;
+        text-shadow: 0 0 14px rgba(214, 32, 43, 0.6);
+      }
+      .rule {
+        width: min(300px, 70%);
+        height: 11px;
+        margin: 18px 0;
+        text-align: center;
+        font-size: 9px;
+        line-height: 11px;
+        color: var(--bronze-hi);
+        background: linear-gradient(
+            90deg,
+            rgba(138, 112, 62, 0),
+            #8a703e 22%,
+            #8a703e 46%,
+            transparent 46.4%,
+            transparent 53.6%,
+            #8a703e 54%,
+            #8a703e 78%,
+            rgba(138, 112, 62, 0)
+          )
+          center 5px / 100% 1px no-repeat;
+      }
+      .rule.mid {
+        margin-inline: auto;
+      }
+      .hero .lede {
+        max-width: 30em;
+        font-size: 20px;
+        color: var(--cream);
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 30px;
+      }
+      .hero .fine {
+        margin-top: 16px;
+        font-size: 14px;
+        color: var(--ash);
+      }
+      .phone {
+        position: relative;
+        width: min(330px, 100%);
+        margin-inline: auto;
+        padding: 9px;
+        border-radius: 38px;
+        background: linear-gradient(160deg, #3a2f24, #0d0a0c 40%, #241c16);
+        box-shadow: 0 0 0 1px var(--bronze), 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 90px rgba(200, 30, 46, 0.35);
+      }
+      .phone img {
+        width: 100%;
+        border-radius: 30px;
+      }
+      /* Braises qui montent */
+      .embers {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .embers i {
+        position: absolute;
+        bottom: -10px;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: #ff7a4a;
+        box-shadow: 0 0 8px 2px rgba(255, 80, 40, 0.8);
+        opacity: 0;
+        animation: rise linear infinite;
+      }
+      @keyframes rise {
+        0% {
+          transform: translate(0, 0);
+          opacity: 0;
+        }
+        12% {
+          opacity: 0.9;
+        }
+        100% {
+          transform: translate(40px, -92vh);
+          opacity: 0;
+        }
+      }
+      @media (max-width: 860px) {
+        .hero {
+          padding-top: 96px;
+        }
+        .hero .wrap {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .medal,
+        .rule,
+        .hero .lede {
+          margin-inline: auto;
+        }
+        .cta {
+          justify-content: center;
+        }
+        .phone {
+          width: min(280px, 80%);
+        }
+      }
+
+      /* ───────── Sections ───────── */
+      section {
+        padding: 84px 0;
+      }
+      .head {
+        text-align: center;
+        margin-bottom: 44px;
+      }
+      .kicker {
+        font-family: var(--title);
+        font-size: 13px;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: var(--bronze-hi);
+      }
+      .head h2 {
+        margin-top: 10px;
+        font-weight: 900;
+        font-size: clamp(30px, 4.6vw, 48px);
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+      .head p:last-child {
+        max-width: 40em;
+        margin: 0 auto;
+      }
+      .card {
+        background: linear-gradient(180deg, var(--ink-3), var(--ink-2));
+        border-radius: 14px;
+        box-shadow: var(--frame);
+      }
+      .band {
+        background: linear-gradient(180deg, #0b080c, #120a0e 50%, #0b080c);
+        border-block: 1px solid rgba(138, 112, 62, 0.28);
+      }
+
+      /* La partie : trois temps */
+      .loop {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 18px;
+        counter-reset: step;
+      }
+      .loop .card {
+        position: relative;
+        padding: 30px 24px 26px;
+        text-align: center;
+      }
+      .loop .art {
+        height: 150px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 18px;
+      }
+      .loop .art img {
+        max-height: 150px;
+        width: auto;
+        filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.8));
+      }
+      .loop .num {
+        font-family: var(--title);
+        font-size: 12px;
+        letter-spacing: 0.3em;
+        color: var(--blood-hi);
+        text-transform: uppercase;
+      }
+      .loop h3 {
+        margin: 6px 0 10px;
+        font-size: 23px;
+        font-weight: 700;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        margin-top: 18px;
+        padding: 6px 0;
+      }
+      .facts div {
+        padding: 16px 12px;
+        text-align: center;
+        border-left: 1px solid rgba(138, 112, 62, 0.35);
+      }
+      .facts div:first-child {
+        border-left: 0;
+      }
+      .facts b {
+        display: block;
+        font-family: var(--title);
+        font-weight: 900;
+        font-size: 34px;
+        line-height: 1;
+        color: var(--gold-hi);
+      }
+      .facts span {
+        font-size: 14px;
+        color: var(--ash);
+      }
+      @media (max-width: 860px) {
+        .loop {
+          grid-template-columns: 1fr;
+        }
+        .facts {
+          grid-template-columns: 1fr 1fr;
+        }
+        .facts div:nth-child(3) {
+          border-left: 0;
+        }
+        .facts div:nth-child(n + 3) {
+          border-top: 1px solid rgba(138, 112, 62, 0.35);
+        }
+      }
+
+      /* Héros */
+      .picks {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        max-width: 760px;
+        margin: 0 auto 22px;
+      }
+      .pick {
+        padding: 8px 6px 10px;
+        font: 700 13px/1.2 var(--title);
+        letter-spacing: 0.04em;
+        color: var(--ash);
+        background: linear-gradient(180deg, #17141a, #0e0c10);
+        border: 0;
+        border-radius: 14px;
+        box-shadow: inset 0 0 0 1px rgba(138, 112, 62, 0.5);
+        cursor: pointer;
+      }
+      .pick img {
+        width: 100%;
+        aspect-ratio: 1.15;
+        object-fit: cover;
+        object-position: 50% 12%;
+        border-radius: 9px;
+        margin-bottom: 8px;
+      }
+      .pick[aria-selected='true'] {
+        color: #fff;
+        box-shadow: inset 0 0 0 2.5px var(--blood-hi), 0 0 22px rgba(234, 46, 70, 0.35);
+      }
+      .hero-panel {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 34px;
+        align-items: center;
+        padding: 30px;
+      }
+      .hero-panel[hidden] {
+        display: none;
+      }
+      .portrait {
+        position: relative;
+        border-radius: 200px 200px 10px 10px;
+        padding: 26px 18px 0;
+        background: radial-gradient(ellipse 80% 60% at 50% 70%, rgba(var(--aura), 0.3), transparent 72%),
+          linear-gradient(180deg, #120f14, #1c0d14);
+        box-shadow: inset 0 0 0 1.5px var(--bronze), inset 0 0 0 5px #0b090c, inset 0 0 0 6px rgba(138, 112, 62, 0.35);
+      }
+      .portrait img {
+        margin-inline: auto;
+        max-height: 400px;
+        width: auto;
+        filter: drop-shadow(0 0 22px rgba(var(--aura), 0.45));
+      }
+      .hero-panel h3 {
+        font-weight: 900;
+        font-size: clamp(30px, 4vw, 44px);
+        text-transform: uppercase;
+      }
+      .hero-panel .tag {
+        margin: 6px 0 16px;
+        font-style: italic;
+        font-size: 19px;
+        color: rgb(var(--aura));
+      }
+      .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 18px 0;
+        padding: 0;
+        list-style: none;
+      }
+      .stats li {
+        padding: 5px 12px;
+        font: 700 13px/1.4 var(--title);
+        letter-spacing: 0.06em;
+        color: var(--cream);
+        border-radius: 999px;
+        background: #0b090c;
+        box-shadow: inset 0 0 0 1px rgba(138, 112, 62, 0.55);
+      }
+      .spells {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 8px;
+      }
+      .spells li {
+        font-size: 14.5px;
+        color: var(--bone);
+      }
+      .spells li:not(:last-child)::after {
+        content: '·';
+        margin-left: 8px;
+        color: var(--bronze);
+      }
+      .sub {
+        margin: 18px 0 8px;
+        font: 700 12px/1 var(--title);
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--bronze-hi);
+      }
+      @media (max-width: 860px) {
+        .hero-panel {
+          grid-template-columns: 1fr;
+          padding: 20px;
+        }
+        .portrait img {
+          max-height: 300px;
+        }
+        .pick {
+          font-size: 11px;
+        }
+      }
+
+      /* Sorts : raretés et évolutions */
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .two .card {
+        padding: 28px;
+      }
+      .two h3 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .rar {
+        display: grid;
+        gap: 8px;
+        margin-top: 18px;
+      }
+      .rar div {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        padding: 9px 14px;
+        border-radius: 9px;
+        background: color-mix(in srgb, var(--rc) 13%, #09080b);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rc) 55%, transparent);
+      }
+      .rar b {
+        font-family: var(--title);
+        letter-spacing: 0.08em;
+        color: var(--rc);
+      }
+      .rar span {
+        font-size: 14px;
+        color: var(--bone);
+      }
+      .evo {
+        display: grid;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .evo div {
+        display: grid;
+        grid-template-columns: 46px 1fr;
+        gap: 12px;
+        align-items: center;
+      }
+      .evo img {
+        width: 46px;
+        height: 46px;
+        border-radius: 9px;
+        box-shadow: 0 0 0 1px var(--bronze);
+      }
+      .evo p {
+        font-size: 15px;
+        line-height: 1.35;
+      }
+      .evo b {
+        font-family: var(--title);
+        color: var(--cream);
+      }
+      .evo em {
+        font-style: normal;
+        font-family: var(--title);
+        font-weight: 700;
+        color: #ffb020;
+      }
+      @media (max-width: 860px) {
+        .two {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Lieux */
+      .stages {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .stage {
+        padding: 10px 10px 16px;
+        text-align: center;
+      }
+      .stage img {
+        width: 100%;
+        aspect-ratio: 726 / 656;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .stage .n {
+        margin-top: 12px;
+        font: 700 11px/1 var(--title);
+        letter-spacing: 0.3em;
+        color: var(--bronze-hi);
+        text-transform: uppercase;
+      }
+      .stage h3 {
+        margin: 6px 0 4px;
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .stage .boss {
+        font-size: 14px;
+        color: #f0546a;
+      }
+      .stage .blurb {
+        margin-top: 8px;
+        font-size: 14px;
+        line-height: 1.4;
+        color: var(--ash);
+        font-style: italic;
+      }
+      @media (max-width: 980px) {
+        .stages {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 700px) {
+        .stages {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+        }
+        .stage .blurb {
+          display: none;
+        }
+      }
+
+      /* Bestiaire */
+      .foes {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+      }
+      .foe {
+        padding: 18px 12px;
+        text-align: center;
+      }
+      .foe .art {
+        height: 130px;
+        display: grid;
+        place-items: end center;
+        margin-bottom: 12px;
+      }
+      .foe img {
+        max-height: 130px;
+        width: auto;
+        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.8));
+      }
+      .foe h3 {
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .foe p {
+        margin-top: 4px;
+        font-size: 14px;
+        color: var(--ash);
+      }
+      .foe.is-boss {
+        box-shadow: inset 0 0 0 1.5px var(--blood-hi), inset 0 0 0 4px #0b090c, 0 0 30px rgba(194, 21, 42, 0.3);
+      }
+      .foe.is-boss h3 {
+        color: #ff6a7c;
+      }
+      @media (max-width: 860px) {
+        .foes {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .foe.is-boss {
+          grid-column: span 2;
+        }
+      }
+
+      /* Butin et progression */
+      .grid3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .perk {
+        padding: 24px;
+      }
+      .perk h3 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .perk p {
+        font-size: 15.5px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+      }
+      .chips i {
+        padding: 2px 10px;
+        font: 700 11.5px/1.7 var(--title);
+        font-style: normal;
+        letter-spacing: 0.06em;
+        border-radius: 999px;
+        color: var(--rc);
+        box-shadow: inset 0 0 0 1px var(--rc);
+      }
+      @media (max-width: 860px) {
+        .grid3 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Galerie */
+      .shots {
+        display: flex;
+        gap: 18px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 6px 20px 22px;
+        scrollbar-color: var(--bronze) transparent;
+      }
+      .shots figure {
+        flex: 0 0 min(250px, 64vw);
+        margin: 0;
+        scroll-snap-align: center;
+      }
+      .shots img {
+        border-radius: 22px;
+        box-shadow: 0 0 0 1px var(--bronze), 0 0 0 5px #0d0a0c, 0 0 0 6px rgba(138, 112, 62, 0.4), 0 16px 30px rgba(0, 0, 0, 0.7);
+      }
+      .shots figcaption {
+        margin-top: 14px;
+        text-align: center;
+        font: 700 12px/1.3 var(--title);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ash);
+      }
+
+      /* Téléchargement */
+      .get {
+        position: relative;
+        background: radial-gradient(ellipse 60% 70% at 50% 0%, rgba(150, 18, 34, 0.5), transparent 70%), #0a0609;
+        border-top: 1px solid rgba(138, 112, 62, 0.4);
+      }
+      .dl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        max-width: 880px;
+        margin-inline: auto;
+      }
+      .dl .card {
+        display: flex;
+        flex-direction: column;
+        padding: 28px;
+      }
+      .dl h3 {
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .dl .state {
+        margin: 6px 0 14px;
+        font: 700 12px/1 var(--title);
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #5fd068;
+      }
+      .dl .state.soon {
         color: var(--gold);
       }
-      .back {
-        display: inline-block;
-        margin-bottom: 14px;
+      .dl ul {
+        margin: 0 0 22px;
+        padding-left: 1.1em;
+        font-size: 15.5px;
+      }
+      .dl li {
+        margin: 4px 0;
+      }
+      .dl li::marker {
+        color: var(--bronze);
+      }
+      .dl .btn {
+        margin-top: auto;
+        width: 100%;
+      }
+      .promise {
+        max-width: 880px;
+        margin: 26px auto 0;
+        text-align: center;
+        font-size: 15px;
+        color: var(--ash);
+      }
+      @media (max-width: 760px) {
+        .dl {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      footer {
+        padding: 34px 0 44px;
+        text-align: center;
+        font-size: 14px;
+        color: var(--ash);
+        border-top: 1px solid rgba(138, 112, 62, 0.28);
+      }
+      footer a {
+        color: var(--bone);
+      }
+      footer .brand {
+        justify-content: center;
+        margin-bottom: 12px;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.6s, transform 0.6s;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .embers {
+          display: none;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
       }
     </style>
   </head>
   <body>
-    <main>
-      <h1>Exiled <b>from Hell</b></h1>
-      <p class="meta">Politique de confidentialité · dernière mise à jour : 28 novembre 2026</p>
-
-      <!--
-        Texte à mettre à jour si l'on ajoute un compte, une sauvegarde en ligne, de la publicité ou des
-        statistiques d'usage, et à faire relire par un juriste avant la sortie sur l'App Store.
-        Une copie publique est servie par GitHub Pages (dépôt exiled-from-hell-legal) : la garder identique.
-      -->
-
-      <h2>1. Qui est responsable</h2>
-      <p>
-        « Exiled from Hell » (le « jeu ») est édité par <strong>Dylan Cecius</strong>. Pour toute question sur vos
-        données : <strong><a href="mailto:dylan.cecius@gmail.com">dylan.cecius@gmail.com</a></strong>.
-      </p>
-
-      <h2>2. En bref</h2>
-      <div class="box">
-        <ul>
-          <li>Le jeu <strong>ne crée pas de compte</strong> et ne vous demande ni nom, ni e-mail, ni numéro de téléphone.</li>
-          <li>Votre progression est <strong>enregistrée sur votre appareil</strong> et n’est envoyée à personne.</li>
-          <li>Le jeu ne contient <strong>aucune publicité</strong> et <strong>aucun outil de statistiques ou de suivi</strong>.</li>
-          <li>Les paiements sont traités par <strong>Apple ou Google</strong>, jamais par l’éditeur.</li>
-        </ul>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="#accueil"
+          ><img src="assets/logo.webp" alt="" width="34" height="34" /><span>Exiled <b>from Hell</b></span></a
+        >
+        <nav aria-label="Sections">
+          <a href="#partie">La partie</a>
+          <a href="#heros">Héros</a>
+          <a href="#lieux">Lieux</a>
+          <a href="#butin">Butin</a>
+          <a href="#images">Images</a>
+        </nav>
+        <a class="btn primary small" href="#telecharger">Jouer</a>
       </div>
+    </header>
 
-      <h2>3. Les données que le jeu enregistre sur votre appareil</h2>
-      <p>
-        Pour fonctionner, le jeu conserve localement (dans l’espace de stockage de l’application) les informations
-        suivantes :
-      </p>
-      <ul>
-        <li>votre progression : oboles, gemmes, héros possédés et leur niveau de maîtrise, objets et équipement, lieux vaincus, quêtes et succès ;</li>
-        <li>vos records (temps, nombre de victimes, victoires) ;</li>
-        <li>vos réglages (son, vitesse de jeu de démonstration) ;</li>
-        <li>la liste des achats déjà effectués, pour ne pas vous les proposer deux fois.</li>
-      </ul>
-      <p>
-        Ces informations ne contiennent aucune donnée permettant de vous identifier. L’éditeur n’y a pas accès. Elles
-        disparaissent si vous désinstallez le jeu ou effacez ses données ; il n’existe pas de sauvegarde en ligne, donc
-        <strong>changer de téléphone ou désinstaller le jeu fait perdre la progression et les achats de gemmes</strong>
-        (voir la section 6).
-      </p>
+    <main>
+      <!-- ═════════ Accueil ═════════ -->
+      <section class="hero" id="accueil">
+        <div class="embers" aria-hidden="true"></div>
+        <div class="wrap">
+          <div>
+            <img class="medal" src="assets/logo.webp" alt="" width="104" height="104" />
+            <h1>Exiled<b>From Hell</b></h1>
+            <div class="rule" aria-hidden="true">◆</div>
+            <p class="lede">
+              Survis à dix vagues de morts-vivants, franchis le portail, abats le boss. Un survival roguelite dark
+              fantasy qui se joue d'une seule main.
+            </p>
+            <div class="cta">
+              <a class="btn primary" href="https://github.com/Dylan-Cecius/exiled-from-hell-legal/releases/latest/download/Exiled-from-Hell.exe" data-exe>
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.1 10.5 4v7.5H3zm8.5-1.25L21 2.5v9h-9.500zM3 12.500h7.500V20L3 18.900zm8.500 0H21v9l-9.500-1.350z" /></svg>
+                <span class="lbl">Télécharger<small>Windows · .exe sans installation</small></span>
+              </a>
+              <a class="btn" data-appstore role="link" aria-disabled="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.700c0-2.300 1.900-3.400 2-3.500-1.100-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9s-1.900-.8-3.100-.8c-1.600 0-3.100.9-3.900 2.400-1.700 2.900-.4 7.200 1.200 9.500.8 1.100 1.700 2.400 3 2.400 1.200 0 1.700-.8 3.100-.8s1.900.8 3.100.8c1.300 0 2.100-1.200 2.900-2.300.9-1.300 1.300-2.600 1.300-2.700 0 0-2.700-1-2.700-4.100zM14.100 5.700c.6-.8 1.100-1.900 1-3-1 0-2.100.6-2.800 1.400-.6.7-1.200 1.800-1 2.900 1.100.1 2.200-.5 2.800-1.300z" /></svg>
+                <span class="lbl"><span data-appstore-title>App Store</span><small data-appstore-sub>Bientôt disponible sur iPhone et iPad</small></span>
+              </a>
+            </div>
+            <p class="fine">Sans compte, sans publicité, jouable hors ligne.</p>
+          </div>
+          <div class="phone">
+            <img src="assets/shots/2-boss.webp" alt="Combat contre l'Évêque Exsangue, entré en furie au milieu des crânes vengeurs." width="640" height="1392" />
+          </div>
+        </div>
+      </section>
 
-      <h2>4. Achats intégrés</h2>
-      <ul>
-        <li>
-          Les gemmes, l’Aimant légendaire et les héros peuvent s’acheter avec de l’argent réel. Le paiement est géré
-          entièrement par l’App Store d’Apple ou par Google Play. L’éditeur ne reçoit ni votre numéro de carte, ni vos
-          coordonnées bancaires, ni votre identité ; il reçoit seulement la confirmation technique de l’achat.
-        </li>
-        <li>
-          Les gemmes sont une monnaie du jeu : elles n’ont aucune valeur en argent, ne se revendent pas et ne se
-          transfèrent pas entre appareils. Les remboursements relèvent des règles d’Apple et de Google et des droits que
-          vous donne la loi.
-        </li>
-        <li>
-          Les gemmes servent à ouvrir des <strong>coffres</strong> dont le contenu est tiré au hasard. Les probabilités de
-          chaque coffre et les garanties (par exemple « légendaire garanti sous 10 ouvertures ») sont affichées dans la
-          boutique avant tout achat.
-        </li>
-        <li>
-          Les achats sont destinés aux personnes majeures ou aux mineurs disposant de l’accord de leurs représentants
-          légaux. Les contrôles parentaux d’Apple et de Google permettent de les bloquer ou de les limiter.
-        </li>
-      </ul>
+      <!-- ═════════ La partie ═════════ -->
+      <section id="partie">
+        <div class="wrap">
+          <div class="head reveal">
+            <p class="kicker">La partie</p>
+            <h2>Dix vagues. Un portail. Un boss.</h2>
+            <div class="rule mid" aria-hidden="true">◆</div>
+            <p>Tu déplaces ton héros, il attaque seul. Tout se joue dans le placement et dans les pouvoirs que tu choisis.</p>
+          </div>
+          <div class="loop">
+            <article class="card reveal">
+              <div class="art"><img src="assets/foes/ghoul.webp" alt="" loading="lazy" /></div>
+              <p class="num">Premier temps</p>
+              <h3>Tiens face à la horde</h3>
+              <p>Dix vagues de trente secondes. Les goules arrivent d'abord, puis les nuées de stryges, les chevaliers d'os et les pleureuses qui tirent de loin.</p>
+            </article>
+            <article class="card reveal">
+              <div class="art"><img src="assets/portal.webp" alt="" loading="lazy" /></div>
+              <p class="num">Deuxième temps</p>
+              <h3>Franchis le portail</h3>
+              <p>À la fin de chaque vague, la horde tombe en poussière et un portail s'ouvre. Tu y choisis un pacte : un nouveau sort, un niveau de plus ou un don.</p>
+            </article>
+            <article class="card reveal">
+              <div class="art"><img src="assets/foes/boss.webp" alt="" loading="lazy" /></div>
+              <p class="num">Troisième temps</p>
+              <h3>Abats le maître des lieux</h3>
+              <p>Après la dixième vague, le boss paraît. Le temps est compté, et il entre en furie avant la fin. S'il tient jusqu'au bout, la partie est perdue.</p>
+            </article>
+          </div>
+          <div class="card facts reveal">
+            <div><b>4</b><span>héros, aucun sort en commun</span></div>
+            <div><b>28</b><span>sorts à faire évoluer</span></div>
+            <div><b>12</b><span>lieux, chacun avec son boss</span></div>
+            <div><b>6</b><span>sorts portés par partie</span></div>
+          </div>
+        </div>
+      </section>
 
-      <h2>5. Services tiers</h2>
-      <table>
-        <tr>
-          <th>Service</th>
-          <th>Pour quoi</th>
-          <th>Données reçues</th>
-        </tr>
-        <tr>
-          <td>Apple App Store / Google Play</td>
-          <td>Télécharger le jeu, acheter des gemmes, des héros ou l’aimant</td>
-          <td>Selon leurs propres politiques de confidentialité. L’éditeur ne reçoit que la confirmation d’achat.</td>
-        </tr>
-      </table>
-      <p>
-        Le jeu n’envoie aucune donnée à un autre serveur. Ses polices de caractères, ses images et ses sons sont
-        embarqués dans l’application : aucune connexion Internet n’est nécessaire pour jouer.
-      </p>
+      <!-- ═════════ Héros ═════════ -->
+      <section id="heros" class="band">
+        <div class="wrap">
+          <div class="head reveal">
+            <p class="kicker">Ta légende commence</p>
+            <h2>Choisis ton héros</h2>
+            <div class="rule mid" aria-hidden="true">◆</div>
+            <p>Le premier est offert. Chacun a son répertoire, sa maîtrise à monter jusqu'au niveau 20 et son propre équipement.</p>
+          </div>
 
-      <h2>6. Conservation, sécurité et perte des données</h2>
-      <p>
-        Les données du jeu restent sur votre appareil aussi longtemps que vous gardez le jeu installé. Elles sont
-        protégées par le système de l’appareil. L’éditeur n’en détient aucune copie et ne peut donc <strong>ni les
-        restaurer, ni les transférer</strong> en cas de perte, de changement d’appareil ou de réinstallation.
-      </p>
+          <div class="picks" role="tablist" aria-label="Héros">
+            <button class="pick" role="tab" id="tab-mage" aria-controls="p-mage" aria-selected="true"><img src="assets/heroes/mage.webp" alt="" />Mage de sang</button>
+            <button class="pick" role="tab" id="tab-archer" aria-controls="p-archer" aria-selected="false" tabindex="-1"><img src="assets/heroes/archer.webp" alt="" loading="lazy" />Chasseur de démons</button>
+            <button class="pick" role="tab" id="tab-necro" aria-controls="p-necro" aria-selected="false" tabindex="-1"><img src="assets/heroes/necro-sheet.webp" alt="" loading="lazy" />Nécromancien</button>
+            <button class="pick" role="tab" id="tab-paladin" aria-controls="p-paladin" aria-selected="false" tabindex="-1"><img src="assets/heroes/paladin.webp" alt="" loading="lazy" />Paladin</button>
+          </div>
 
-      <h2>7. Vos droits</h2>
-      <p>
-        L’éditeur ne détenant aucune donnée personnelle vous concernant, il n’y a rien à consulter, corriger ou effacer
-        de son côté ; vous gardez la maîtrise complète de vos informations en désinstallant le jeu ou en effaçant ses
-        données. Si vous nous écrivez (adresse ci-dessus), nous n’utilisons votre message que pour vous répondre, puis le
-        supprimons. Conformément au Règlement général sur la protection des données (RGPD), vous disposez de droits d’accès, de
-        rectification, d’effacement, d’opposition, de limitation et de portabilité ; vous pouvez aussi introduire une
-        réclamation auprès de l’Autorité de protection des données belge
-        (<a href="https://www.autoriteprotectiondonnees.be">www.autoriteprotectiondonnees.be</a>) ou de l’autorité de votre
-        pays de résidence.
-      </p>
+          <article class="card hero-panel" id="p-mage" role="tabpanel" aria-labelledby="tab-mage" style="--aura: 255, 70, 90">
+            <div class="portrait"><img src="assets/heroes/mage.webp" alt="Le Mage de sang, capuche rouge et bâton à cristal." width="658" height="720" /></div>
+            <div>
+              <p class="kicker">Sorts de sang</p>
+              <h3>Mage de sang</h3>
+              <p class="tag">Le sang obéit à sa volonté.</p>
+              <p>Le répertoire le plus large du jeu : projectiles, zones et filaments qui sautent d'un ennemi à l'autre.</p>
+              <ul class="stats">
+                <li>+22 % de dégâts</li>
+                <li>+25 PV</li>
+                <li>10 sorts</li>
+              </ul>
+              <p class="sub">Répertoire</p>
+              <ul class="spells">
+                <li>Dard sanguin</li>
+                <li>Lance de sang</li>
+                <li>Gerbe d'échardes</li>
+                <li>Crâne vengeur</li>
+                <li>Croissant errant</li>
+                <li>Rosaire de sang</li>
+                <li>Nova écarlate</li>
+                <li>Fontaine carmin</li>
+                <li>Faux de sang</li>
+                <li>Chaîne de veines</li>
+              </ul>
+            </div>
+          </article>
 
-      <h2>8. Enfants</h2>
-      <p>
-        Le jeu met en scène une violence fantastique et du sang : il est déconseillé aux jeunes enfants et sa
-        classification d’âge sera celle indiquée par les boutiques. Il ne collecte aucune donnée sur les enfants, comme
-        sur les autres joueurs.
-      </p>
+          <article class="card hero-panel" id="p-archer" role="tabpanel" aria-labelledby="tab-archer" style="--aura: 190, 120, 255" hidden>
+            <div class="portrait"><img src="assets/heroes/archer.webp" alt="Le Chasseur de démons, arc spectral en main." width="658" height="720" loading="lazy" /></div>
+            <div>
+              <p class="kicker">Flèches spectrales</p>
+              <h3>Chasseur de démons</h3>
+              <p class="tag">Vive, mobile et impitoyable.</p>
+              <p>Fragile mais insaisissable. Elle frappe de loin, pose ses pièges et ne reste jamais deux secondes au même endroit.</p>
+              <ul class="stats">
+                <li>+7 % de vitesse</li>
+                <li>+20 % de ramassage</li>
+                <li>−4 % de recharge</li>
+                <li>−20 PV</li>
+              </ul>
+              <p class="sub">Répertoire</p>
+              <ul class="spells">
+                <li>Volée spectrale</li>
+                <li>Rafale d'ombre</li>
+                <li>Flèches traqueuses</li>
+                <li>Pluie de flèches</li>
+                <li>Pièges spectraux</li>
+                <li>Tir de précision</li>
+              </ul>
+            </div>
+          </article>
 
-      <h2>9. Modifications</h2>
-      <p>
-        Si le jeu évolue (compte, sauvegarde en ligne, statistiques d’usage, publicité…), cette politique sera mise à
-        jour avant l’entrée en vigueur du changement, et la date ci-dessus sera modifiée. La version en vigueur est
-        toujours celle accessible depuis le jeu.
-      </p>
+          <article class="card hero-panel" id="p-necro" role="tabpanel" aria-labelledby="tab-necro" style="--aura: 72, 255, 140" hidden>
+            <div class="portrait"><img src="assets/heroes/necro-sheet.webp" alt="Le Nécromancien entouré d'un squelette et d'une goule." width="720" height="720" loading="lazy" /></div>
+            <div>
+              <p class="kicker">Invocations</p>
+              <h3>Nécromancien</h3>
+              <p class="tag">Les morts marchent pour lui.</p>
+              <p>Il ne lance aucun projectile. Ses créatures combattent à sa place, changent de forme en montant de niveau et finissent en golems d'os ou en faucheurs des âmes.</p>
+              <ul class="stats">
+                <li>+55 PV</li>
+                <li>+0,9 PV par seconde</li>
+                <li>4 invocations</li>
+              </ul>
+              <p class="sub">Répertoire</p>
+              <ul class="spells">
+                <li>Légion de squelettes</li>
+                <li>Meute de goules</li>
+                <li>Diablotins</li>
+                <li>Spectres affamés</li>
+                <li>Mains de la tombe</li>
+                <li>Sillage de peste</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card hero-panel" id="p-paladin" role="tabpanel" aria-labelledby="tab-paladin" style="--aura: 255, 200, 80" hidden>
+            <div class="portrait"><img src="assets/heroes/paladin.webp" alt="Le Paladin en armure, bouclier solaire et marteau de guerre." width="658" height="720" loading="lazy" /></div>
+            <div>
+              <p class="kicker">Sorts divins</p>
+              <h3>Paladin</h3>
+              <p class="tag">Le dernier rempart de la lumière.</p>
+              <p>Le plus solide des quatre. Son marteau fend le sol et projette un cône de lumière ; son égide encaisse les coups puis éclate en repoussant la horde.</p>
+              <ul class="stats">
+                <li>+75 PV</li>
+                <li>+18 % de dégâts</li>
+                <li>+0,5 PV par seconde</li>
+              </ul>
+              <p class="sub">Répertoire</p>
+              <ul class="spells">
+                <li>Fracas sacré</li>
+                <li>Marteaux divins</li>
+                <li>Aura sacrée</li>
+                <li>Cône sacré</li>
+                <li>Châtiment</li>
+                <li>Égide de foi</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═════════ Sorts ═════════ -->
+      <section id="sorts">
+        <div class="wrap">
+          <div class="head reveal">
+            <p class="kicker">Grimoire</p>
+            <h2>Des sorts qui changent de nature</h2>
+            <div class="rule mid" aria-hidden="true">◆</div>
+          </div>
+          <div class="two">
+            <article class="card reveal">
+              <h3>Quatre raretés</h3>
+              <p>Chaque sort et chaque don a sa rareté. Plus elle est haute, plus il frappe fort et plus il se fait rare dans les pactes proposés.</p>
+              <div class="rar">
+                <div style="--rc: #5fd068"><b>Commun</b><span>dégâts ×1</span></div>
+                <div style="--rc: #4da3ff"><b>Rare</b><span>dégâts ×1,15</span></div>
+                <div style="--rc: #b97aff"><b>Épique</b><span>dégâts ×1,3</span></div>
+                <div style="--rc: #ffb020"><b>Légendaire</b><span>dégâts ×1,6</span></div>
+              </div>
+            </article>
+            <article class="card reveal">
+              <h3>Une évolution au bout</h3>
+              <p>Un sort monté au niveau 5 peut évoluer : nouveau nom, nouvelle mécanique.</p>
+              <div class="evo">
+                <div><img src="assets/ic/ic_bolt.webp" alt="" loading="lazy" /><p><b>Dard sanguin</b> devient <em>Hémorragie</em> : cinq dards qui traversent quatre ennemis.</p></div>
+                <div><img src="assets/ic/ic_skull.webp" alt="" loading="lazy" /><p><b>Crâne vengeur</b> devient <em>Légion hurlante</em> : sept crânes, des explosions plus larges.</p></div>
+                <div><img src="assets/ic/ic_scythe.webp" alt="" loading="lazy" /><p><b>Faux de sang</b> devient <em>Moisson</em> : elle fauche en cercle complet.</p></div>
+                <div><img src="assets/ic/ic_skeletons.webp" alt="" loading="lazy" /><p><b>Légion de squelettes</b> devient <em>Golems d'os</em>.</p></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════════ Lieux ═════════ -->
+      <section id="lieux" class="band">
+        <div class="wrap">
+          <div class="head reveal">
+            <p class="kicker">Douze lieux maudits</p>
+            <h2>Du cimetière au cœur de l'Abîme</h2>
+            <div class="rule mid" aria-hidden="true">◆</div>
+            <p>Chaque lieu a son sol, sa horde et son boss. Le vaincre ouvre le suivant, plus dur et plus généreux en butin.</p>
+          </div>
+          <ol class="stages">
+            <li class="card stage reveal"><img src="assets/scenes/scene-cimetiere.webp" alt="" loading="lazy" /><p class="n">Lieu 1</p><h3>Cimetière de Morneval</h3><p class="boss">L'Évêque Exsangue</p><p class="blurb">Les morts se relèvent. Abats leur maître avant l'aube.</p></li>
+            <li class="card stage reveal"><img src="assets/scenes/scene-ossuaire.webp" alt="" loading="lazy" /><p class="n">Lieu 2</p><h3>Ossuaire de Sainte-Cendre</h3><p class="boss">Le Prieur d'Os</p><p class="blurb">Sous la chapelle, les chevaliers gardent leurs propres reliques.</p></li>
+            <li class="card stage reveal"><img src="assets/scenes/scene-fournaise.webp" alt="" loading="lazy" /><p class="n">Lieu 3</p><h3>Fournaise des Damnés</h3><p class="boss">Le Forgeron des Damnés</p><p class="blurb">La terre se fend. Sous la roche, les flammes réclament leur dû.</p></li>
+            <li class="card stage reveal"><img src="assets/scenes/scene-foret.webp" alt="" loading="lazy" /><p class="n">Lieu 4</p><h3>Forêt des Murmures</h3><p class="boss">La Mère des Racines</p><p class="blurb">Les racines retiennent les morts. Les arbres se souviennent des vivants.</p></li>
+            <li class="card stage reveal"><img src="assets/scenes/scene-marais.webp" alt="" loading="lazy" /><p class="n">Lieu 5</p><h3>Marais des Âmes</h3><p class="boss">Le Passeur Noyé</p><p class="blurb">Sous les eaux immobiles, les disparus attendent un nouveau compagnon.</p></li>
+            <li class="card stage reveal"><img src="assets/scenes/scene-cathedrale.webp" alt="" loading="lazy" /><p class="n">Lieu 6</p><h3>Cathédrale profanée</h3><p class="boss">L'Archevêque Profané</p><p class="blurb">Les prières se sont tues. Quelque chose répond encore sous l'autel.</p></li>
+            <li class="card stage reveal"><img src="assets/scenes/scene-mines.webp" alt="" loading="lazy" /><p class="n">Lieu 7</p><h3>Mines du Sang Noir</h3><p class="boss">Le Contremaître Sanglant</p><p class="blurb">Chaque coup de pioche a réveillé une veine que nul n'aurait dû ouvrir.</p></li>
+            <li class="card stage reveal"><img src="assets/scenes/scene-necropole.webp" alt="" loading="lazy" /><p class="n">Lieu 8</p><h3>Nécropole du Givre</h3><p class="boss">La Reine de Givre</p><p class="blurb">Le froid a figé les corps. Il n'a jamais apaisé les âmes.</p></li>
+            <li class="card stage reveal"><img src="assets/scenes/scene-dunes.webp" alt="" loading="lazy" /><p class="n">Lieu 9</p><h3>Dunes de l'Oubli</h3><p class="boss">Le Roi Ensablé</p><p class="blurb">Les tempêtes dévorent les royaumes. Leurs souverains refusent de disparaître.</p></li>
+            <li class="card stage reveal"><img src="assets/scenes/scene-citadelle.webp" alt="" loading="lazy" /><p class="n">Lieu 10</p><h3>Citadelle écarlate</h3><p class="boss">Le Commandeur Écarlate</p><p class="blurb">Sur les remparts brisés, le dernier serment résonne encore.</p></li>
+            <li class="card stage reveal"><img src="assets/scenes/scene-jardins.webp" alt="" loading="lazy" /><p class="n">Lieu 11</p><h3>Jardins de la Peste</h3><p class="boss">La Jardinière Pestilente</p><p class="blurb">Les fleurs prospèrent sur les ruines. Leurs racines empoisonnent la pierre.</p></li>
+            <li class="card stage reveal"><img src="assets/scenes/scene-abime.webp" alt="" loading="lazy" /><p class="n">Lieu 12</p><h3>Cœur de l'Abîme</h3><p class="boss">Le Gardien du Dernier Sceau</p><p class="blurb">Au-delà du dernier sceau, l'enfer n'a plus de frontières.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ═════════ Bestiaire ═════════ -->
+      <section id="bestiaire">
+        <div class="wrap">
+          <div class="head reveal">
+            <p class="kicker">Bestiaire</p>
+            <h2>Ce qui t'attend dehors</h2>
+            <div class="rule mid" aria-hidden="true">◆</div>
+          </div>
+          <div class="foes">
+            <article class="card foe reveal"><div class="art"><img src="assets/foes/ghoul.webp" alt="" loading="lazy" /></div><h3>Goule</h3><p>Le gros de la horde.</p></article>
+            <article class="card foe reveal"><div class="art"><img src="assets/foes/stryge.webp" alt="" loading="lazy" /></div><h3>Stryge</h3><p>Rapide, en nuées.</p></article>
+            <article class="card foe reveal"><div class="art"><img src="assets/foes/knight.webp" alt="" loading="lazy" /></div><h3>Chevalier d'os</h3><p>Lent, très résistant.</p></article>
+            <article class="card foe reveal"><div class="art"><img src="assets/foes/wraith.webp" alt="" loading="lazy" /></div><h3>Pleureuse</h3><p>Tire à distance.</p></article>
+            <article class="card foe is-boss reveal"><div class="art"><img src="assets/foes/boss.webp" alt="" loading="lazy" /></div><h3>L'Évêque Exsangue</h3><p>Premier des douze boss.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════════ Butin ═════════ -->
+      <section id="butin" class="band">
+        <div class="wrap">
+          <div class="head reveal">
+            <p class="kicker">Entre deux parties</p>
+            <h2>Chaque épreuve laisse sa marque</h2>
+            <div class="rule mid" aria-hidden="true">◆</div>
+            <p>Tu reviens toujours plus fort : par l'équipement, par le Reliquaire et par la maîtrise de ton héros.</p>
+          </div>
+          <div class="grid3">
+            <article class="card perk reveal">
+              <h3>Équipement</h3>
+              <p>Arme, armure, relique et bottes, propres à chaque héros. Six qualités, du commun au mythique.</p>
+              <div class="chips">
+                <i style="--rc: #a39c90">Commun</i><i style="--rc: #5fd068">Solide</i><i style="--rc: #4da3ff">Rare</i><i style="--rc: #b97aff">Épique</i><i style="--rc: #ffb020">Légendaire</i><i style="--rc: #ff3b52">Mythique</i>
+              </div>
+            </article>
+            <article class="card perk reveal">
+              <h3>Forge</h3>
+              <p>Trois objets de même qualité donnent un objet de la qualité au-dessus. À la main, ou tous les trios d'un coup.</p>
+            </article>
+            <article class="card perk reveal">
+              <h3>Coffres</h3>
+              <p>De bois, d'os ou de sang. Les probabilités sont affichées avant l'ouverture, et le coffre de sang garantit un légendaire en dix ouvertures.</p>
+            </article>
+            <article class="card perk reveal">
+              <h3>Reliquaire</h3>
+              <p>Huit améliorations permanentes payées en oboles : vigueur, dégâts, vitesse, régénération, expérience, relance des pactes.</p>
+            </article>
+            <article class="card perk reveal">
+              <h3>Maîtrise</h3>
+              <p>Chaque partie fait progresser le héros joué, jusqu'au niveau 20, avec un palier tous les cinq niveaux.</p>
+            </article>
+            <article class="card perk reveal">
+              <h3>Quêtes</h3>
+              <p>Cinq quêtes du jour, remises à zéro à minuit, et des succès permanents à décrocher.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════════ Images ═════════ -->
+      <section id="images">
+        <div class="head reveal wrap">
+          <p class="kicker">En jeu</p>
+          <h2>Images</h2>
+          <div class="rule mid" aria-hidden="true">◆</div>
+        </div>
+        <div class="shots" tabindex="0" aria-label="Captures du jeu">
+          <figure><img src="assets/shots/1-combat-mage.webp" alt="Le Mage de sang au milieu de la horde." width="640" height="1392" loading="lazy" /><figcaption>Mage de sang</figcaption></figure>
+          <figure><img src="assets/shots/2-boss.webp" alt="L'Évêque Exsangue entre en furie." width="640" height="1392" loading="lazy" /><figcaption>Le boss en furie</figcaption></figure>
+          <figure><img src="assets/shots/3-necromancien.webp" alt="Le Nécromancien et ses invocations." width="640" height="1392" loading="lazy" /><figcaption>Nécromancien</figcaption></figure>
+          <figure><img src="assets/shots/4-paladin.webp" alt="Le Paladin et ses sorts divins." width="640" height="1392" loading="lazy" /><figcaption>Paladin</figcaption></figure>
+          <figure><img src="assets/shots/5-chasseur.webp" alt="Le Chasseur de démons et ses flèches spectrales." width="640" height="1392" loading="lazy" /><figcaption>Chasseur de démons</figcaption></figure>
+          <figure><img src="assets/shots/6-heros.webp" alt="L'écran des héros : équipement, maîtrise, grimoire et forge." width="640" height="1392" loading="lazy" /><figcaption>Héros et forge</figcaption></figure>
+          <figure><img src="assets/shots/7-boutique.webp" alt="La boutique : offres du jour et coffres." width="640" height="1392" loading="lazy" /><figcaption>Boutique</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- ═════════ Téléchargement ═════════ -->
+      <section id="telecharger" class="get">
+        <div class="wrap">
+          <div class="head reveal">
+            <p class="kicker">Entrer</p>
+            <h2>Joue maintenant</h2>
+            <div class="rule mid" aria-hidden="true">◆</div>
+          </div>
+          <div class="dl">
+            <article class="card reveal">
+              <h3>Windows</h3>
+              <p class="state">Disponible · version bêta</p>
+              <ul>
+                <li>Un seul fichier .exe, sans installation (environ 125 Mo).</li>
+                <li>Clavier : ZQSD ou les flèches. F11 pour le plein écran.</li>
+                <li>Le fichier n'est pas signé : Windows peut demander « Exécuter quand même ».</li>
+              </ul>
+              <a class="btn primary" href="https://github.com/Dylan-Cecius/exiled-from-hell-legal/releases/latest/download/Exiled-from-Hell.exe" data-exe>
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3v10.200l3.600-3.600L17 11l-5 5-5-5 1.400-1.400 3.600 3.600V3zM5 19h14v2H5z" /></svg>
+                Télécharger le .exe
+              </a>
+            </article>
+            <article class="card reveal">
+              <h3>iPhone et iPad</h3>
+              <p class="state soon" data-appstore-state>Bientôt</p>
+              <ul>
+                <li>Pensé pour le portrait : un pouce sur le joystick, le héros attaque seul.</li>
+                <li>Vibrations haptiques sur les coups.</li>
+                <li>Aucune connexion nécessaire pour jouer.</li>
+              </ul>
+              <a class="btn" data-appstore role="link" aria-disabled="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.700c0-2.300 1.900-3.400 2-3.500-1.100-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9s-1.900-.8-3.100-.8c-1.600 0-3.100.9-3.900 2.400-1.700 2.900-.4 7.200 1.200 9.500.8 1.100 1.700 2.400 3 2.400 1.200 0 1.700-.8 3.100-.8s1.900.8 3.100.8c1.300 0 2.100-1.200 2.900-2.300.9-1.300 1.300-2.600 1.300-2.700 0 0-2.700-1-2.700-4.100zM14.100 5.700c.6-.8 1.100-1.900 1-3-1 0-2.100.6-2.800 1.400-.6.7-1.200 1.800-1 2.900 1.100.1 2.200-.5 2.800-1.300z" /></svg>
+                <span data-appstore-cta>Bientôt sur l'App Store</span>
+              </a>
+            </article>
+          </div>
+          <p class="promise">Pas de compte, pas de publicité, pas de suivi. Ta progression reste sur ton appareil.</p>
+        </div>
+      </section>
     </main>
+
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="#accueil"><img src="assets/logo.webp" alt="" width="34" height="34" /><span>Exiled <b>from Hell</b></span></a>
+        <p><a href="support.html">Assistance</a> · <a href="confidentialite.html">Politique de confidentialité</a></p>
+      </div>
+    </footer>
+
+    <script>
+      /* ───────── Liens de téléchargement : tout se règle ici ─────────
+       * EXE_URL : le .exe attaché à la dernière « Release » du dépôt public.
+       * APP_STORE_URL : laisser vide. Le site interroge l'App Store avec l'identifiant de l'appli et
+       *   active le bouton tout seul le jour où le jeu y est publié. Pour forcer un lien précis,
+       *   coller ici l'adresse (https://apps.apple.com/app/id…).
+       */
+      var EXE_URL = 'https://github.com/Dylan-Cecius/exiled-from-hell-legal/releases/latest/download/Exiled-from-Hell.exe';
+      var APP_STORE_URL = '';
+      var BUNDLE_ID = 'com.exiledfromhell.game';
+      var STORE_COUNTRIES = ['be', 'fr', 'us'];
+
+      document.querySelectorAll('[data-exe]').forEach(function (a) {
+        a.href = EXE_URL;
+      });
+
+      function openAppStore(url) {
+        document.querySelectorAll('[data-appstore]').forEach(function (a) {
+          a.href = url;
+          a.removeAttribute('aria-disabled');
+          a.removeAttribute('role');
+          a.rel = 'noopener';
+          a.classList.add('primary');
+        });
+        var set = function (sel, text) {
+          document.querySelectorAll(sel).forEach(function (n) {
+            n.textContent = text;
+          });
+        };
+        set('[data-appstore-title]', "Télécharger dans l'App Store");
+        set('[data-appstore-sub]', 'iPhone et iPad');
+        set('[data-appstore-cta]', "Télécharger dans l'App Store");
+        document.querySelectorAll('[data-appstore-state]').forEach(function (n) {
+          n.textContent = 'Disponible';
+          n.classList.remove('soon');
+        });
+      }
+
+      /* Recherche publique d'Apple (JSONP) : renvoie la fiche dès que l'appli est en vente. */
+      function lookupStore(i) {
+        if (i >= STORE_COUNTRIES.length) return;
+        var cb = '__efhStore' + i;
+        var s = document.createElement('script');
+        window[cb] = function (d) {
+          delete window[cb];
+          s.remove();
+          if (d && d.resultCount > 0 && d.results[0].trackId) openAppStore('https://apps.apple.com/app/id' + d.results[0].trackId);
+          else lookupStore(i + 1);
+        };
+        s.src = 'https://itunes.apple.com/lookup?bundleId=' + BUNDLE_ID + '&country=' + STORE_COUNTRIES[i] + '&callback=' + cb;
+        s.onerror = function () {
+          delete window[cb];
+          s.remove();
+        };
+        document.head.appendChild(s);
+      }
+      if (APP_STORE_URL) openAppStore(APP_STORE_URL);
+      else lookupStore(0);
+
+      /* Onglets des héros */
+      var tabs = [].slice.call(document.querySelectorAll('.pick'));
+      function pick(tab, focus) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', on);
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (focus) tab.focus();
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () {
+          pick(t);
+        });
+        t.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (d) pick(tabs[(i + d + tabs.length) % tabs.length], true);
+        });
+      });
+
+      /* Braises de l'accueil */
+      var embers = document.querySelector('.embers');
+      for (var k = 0; k < 22; k++) {
+        var e = document.createElement('i');
+        e.style.left = Math.random() * 100 + '%';
+        e.style.animationDuration = 7 + Math.random() * 9 + 's';
+        e.style.animationDelay = -Math.random() * 14 + 's';
+        e.style.scale = 0.5 + Math.random();
+        embers.appendChild(e);
+      }
+
+      /* Apparition au défilement */
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(
+          function (es) {
+            es.forEach(function (en) {
+              if (en.isIntersecting) {
+                en.target.classList.add('in');
+                io.unobserve(en.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px' }
+        );
+        document.querySelectorAll('.reveal').forEach(function (n) {
+          io.observe(n);
+        });
+      } else
+        document.querySelectorAll('.reveal').forEach(function (n) {
+          n.classList.add('in');
+        });
+    </script>
   </body>
 </html>
